@@ -1,0 +1,77 @@
+.app-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1a0a2e 0%, #0f0520 50%, #1a0a2e 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  transition: background 0.8s ease, filter 0.5s ease;
+}
+
+.app-container.blur-screen {
+  filter: blur(3px);
+}
+
+/* Gradient states based on sleep balance */
+.app-container.bg-well-rested {
+  background: linear-gradient(135deg, #1a2f5e 0%, #2d4b8a 50%, #1a2f5e 100%);
+}
+
+.app-container.bg-rested {
+  background: linear-gradient(135deg, #1a0f3e 0%, #2d1b69 50%, #1a0f3e 100%);
+}
+
+.app-container.bg-tired {
+  background: linear-gradient(135deg, #2a2a2a 0%, #3d3d3d 50%, #2a2a2a 100%);
+}
+
+.app-container.bg-exhausted {
+  background: linear-gradient(135deg, #2e0a0a 0%, #4a0f0f 50%, #2e0a0a 100%);
+}
+
+.balance-section {
+  text-align: center;
+  padding: 20px 20px;
+}
+
+.balance-number {
+  font-size: 6rem;
+  font-weight: 900;
+  color: #FFD700;
+  font-family: 'Courier New', monospace;
+  text-shadow: 5px 5px 0 #7B2CBF;
+  line-height: 1;
+  margin-bottom: 12px;
+}
+
+.balance-label {
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #7B2CBF;
+}
+
+@media (max-width: 768px) {
+  .balance-number {
+    font-size: 5rem;
+    text-shadow: 4px 4px 0 #7B2CBF;
+  }
+
+  .balance-label {
+    font-size: 1rem;
+    letter-spacing: 2px;
+  }
+}
+
+@media (max-width: 480px) {
+  .balance-number {
+    font-size: 3.5rem;
+    text-shadow: 3px 3px 0 #7B2CBF;
+  }
+
+  .balance-label {
+    font-size: 0.9rem;
+  }
+}

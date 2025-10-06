@@ -1,0 +1,300 @@
+.eyes-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 60px;
+  padding: 30px 20px;
+  min-height: 30vh;
+}
+
+.eye-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.eyebrow {
+  width: 220px;
+  height: 80px;
+  filter:
+    drop-shadow(0 0 4px rgba(255, 215, 0, 0.6))
+    drop-shadow(0 2px 6px rgba(0, 0, 0, 0.8))
+    drop-shadow(0 0 8px rgba(123, 44, 191, 0.4));
+}
+
+.eyebrow.flipped {
+  transform: scaleX(-1);
+}
+
+.eye {
+  position: relative;
+  width: 220px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bloodshot-veins {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.vein-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.sclera {
+  width: 100%;
+  height: 100%;
+  background: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  border: 3px solid #FFD700;
+  transition: background 0.5s ease, filter 0.5s ease;
+}
+
+.iris {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: all 0.5s ease;
+}
+
+.pupil {
+  width: 35px;
+  height: 35px;
+  background: black;
+  border-radius: 50%;
+  transition: all 0.5s ease;
+}
+
+
+/* WELL-RESTED STATE */
+.eyes-well-rested .sclera {
+  background: white;
+  filter: blur(0) brightness(1.1);
+}
+
+.eyes-well-rested .iris {
+  background: radial-gradient(circle at 35% 35%, #6BDFFF, #4BC5DD, #2AA0CC);
+}
+
+.eyes-well-rested .pupil {
+  width: 30px;
+  height: 30px;
+}
+
+.eyes-well-rested .bloodshot-veins {
+  opacity: 0;
+}
+
+.eyes-well-rested .eye {
+  animation: blink-calm 8s infinite;
+}
+
+.eyes-well-rested .iris {
+  animation: dart-calm 10s infinite;
+}
+
+/* RESTED STATE */
+.eyes-rested .sclera {
+  background: white;
+  filter: blur(0);
+}
+
+.eyes-rested .iris {
+  background: radial-gradient(circle at 35% 35%, #8B9EFF, #5B6FDD, #3A4FCC);
+}
+
+.eyes-rested .pupil {
+  width: 35px;
+  height: 35px;
+}
+
+.eyes-rested .bloodshot-veins {
+  opacity: 0;
+}
+
+.eyes-rested .eye {
+  animation: blink-calm 6s infinite;
+}
+
+.eyes-rested .iris {
+  animation: dart-calm 8s infinite;
+}
+
+/* TIRED STATE */
+.eyes-tired .sclera {
+  background: radial-gradient(circle, #FFF5F5, #FFE5E5);
+  filter: blur(0.5px);
+}
+
+.eyes-tired .iris {
+  background: radial-gradient(circle at 35% 35%, #9B8B8B, #7A6A6A, #5A4A4A);
+}
+
+.eyes-tired .pupil {
+  width: 40px;
+  height: 40px;
+}
+
+.eyes-tired .bloodshot-veins {
+  opacity: 0.5;
+}
+
+.eyes-tired .eye {
+  animation: blink-tired 3s infinite, occasional-twitch 5s infinite;
+}
+
+.eyes-tired .iris {
+  animation: dart-nervous 4s infinite;
+}
+
+/* EXHAUSTED STATE */
+.eyes-exhausted .sclera {
+  background: radial-gradient(circle, #FFCCCC, #FF9999);
+  filter: blur(2px);
+}
+
+.eyes-exhausted .iris {
+  background: radial-gradient(circle at 35% 35%, #776666, #554444, #332222);
+}
+
+.eyes-exhausted .pupil {
+  width: 50px;
+  height: 50px;
+}
+
+.eyes-exhausted .bloodshot-veins {
+  opacity: 1;
+}
+
+.eyes-exhausted .eye {
+  animation: rapid-blink 2s infinite, constant-twitch 0.4s infinite, drift 3s infinite;
+}
+
+.eyes-exhausted .iris {
+  animation: dart-erratic 2s infinite;
+}
+
+/* ANIMATIONS */
+@keyframes blink-calm {
+  0%, 100% { clip-path: inset(0 0 0 0); }
+  48%, 52% { clip-path: inset(0 0 0 0); }
+  50% { clip-path: inset(0 0 50% 0); }
+}
+
+@keyframes blink-tired {
+  0%, 100% { clip-path: inset(0 0 0 0); }
+  45%, 55% { clip-path: inset(0 0 0 0); }
+  50% { clip-path: inset(0 0 40% 0); }
+}
+
+@keyframes rapid-blink {
+  0%, 100% { clip-path: inset(0 0 0 0); }
+  10%, 15% { clip-path: inset(0 0 50% 0); }
+  25%, 30% { clip-path: inset(0 0 50% 0); }
+  48%, 52% { clip-path: inset(0 0 50% 0); }
+}
+
+@keyframes occasional-twitch {
+  0%, 100% { transform: translate(0, 0); }
+  30% { transform: translate(-2px, 1px); }
+  30.2% { transform: translate(0, 0); }
+  60% { transform: translate(1px, -1px); }
+  60.2% { transform: translate(0, 0); }
+}
+
+@keyframes constant-twitch {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(-3px, 2px) rotate(-1deg); }
+  50% { transform: translate(2px, -2px) rotate(1deg); }
+  75% { transform: translate(-1px, 3px) rotate(-0.5deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+@keyframes drift {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(5px); }
+}
+
+@keyframes dart-calm {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(0); }
+  60% { transform: translateX(8px); }
+  80% { transform: translateX(0); }
+}
+
+@keyframes dart-nervous {
+  0%, 100% { transform: translateX(0); }
+  10% { transform: translateX(-12px); }
+  20% { transform: translateX(8px); }
+  30% { transform: translateX(-5px); }
+  50% { transform: translateX(12px); }
+  70% { transform: translateX(-8px); }
+  85% { transform: translateX(5px); }
+}
+
+@keyframes dart-erratic {
+  0% { transform: translate(0, 0); }
+  15% { transform: translate(-15px, -3px); }
+  30% { transform: translate(12px, 2px); }
+  45% { transform: translate(-8px, -2px); }
+  60% { transform: translate(15px, 3px); }
+  75% { transform: translate(-12px, 1px); }
+  90% { transform: translate(8px, -1px); }
+  100% { transform: translate(0, 0); }
+}
+
+@media (max-width: 768px) {
+  .eyes-container {
+    gap: 40px;
+  }
+
+  .eyebrow {
+    width: 160px;
+    height: 70px;
+  }
+
+  .eye {
+    width: 160px;
+    height: 90px;
+  }
+
+  .iris {
+    width: 60px;
+    height: 60px;
+  }
+
+  .pupil {
+    width: 25px;
+    height: 25px;
+  }
+
+  .eyes-tired .pupil {
+    width: 30px;
+    height: 30px;
+  }
+
+  .eyes-exhausted .pupil {
+    width: 35px;
+    height: 35px;
+  }
+}
